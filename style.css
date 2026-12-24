@@ -1,0 +1,114 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b1020;--card:#151b33;--card2:#1d2547;--line:#2a3360;--text:#eef1ff;--mute:#8b93bd;--acc:#f59e0b;--acc2:#8b5cf6;--ok:#34d399;--err:#f87171}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;justify-content:center;align-items:center;padding:16px;
+  background:radial-gradient(circle at 75% 15%,#5b21b6 0,#1e1b4b 40%,#05060f 85%);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+
+/* ---------- Android mockup ---------- */
+.device{position:relative;flex:none;aspect-ratio:9/19.5;
+  width:min(370px,calc((100vh - 32px) * 9 / 19.5),calc(100vw - 32px));
+  width:min(370px,calc((100dvh - 32px) * 9 / 19.5),calc(100vw - 32px));
+  background:var(--bg);color:var(--text);border:8px solid #1a1a1f;border-radius:36px;overflow:hidden;
+  box-shadow:0 0 0 2px #52525b,0 30px 70px rgba(0,0,0,.6)}
+.side-btn{position:absolute;right:-10px;top:110px;width:3px;height:52px;background:#52525b;border-radius:2px;z-index:9}
+.camera{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#2b3a67,#000 65%);z-index:8}
+.statusbar{position:absolute;top:0;left:0;right:0;height:36px;padding:9px 20px 0;display:flex;justify-content:space-between;
+  font-size:12px;font-weight:600;z-index:7;pointer-events:none}
+.sb-right{display:flex;gap:5px;align-items:center}
+.app{position:absolute;inset:36px 0 0 0;overflow-y:auto;padding:12px 16px 96px}
+.app::-webkit-scrollbar{display:none}
+.gesture{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:34%;height:4px;border-radius:2px;background:#e5e7eb;opacity:.7;z-index:9}
+
+@media (max-width:480px){
+  body{padding:8px}
+  .device{border-width:6px;border-radius:32px}
+}
+
+/* ---------- Bottom nav ---------- */
+.nav{position:absolute;left:10px;right:10px;bottom:18px;height:56px;background:var(--card2);border:1px solid var(--line);
+  border-radius:20px;display:flex;z-index:6;box-shadow:0 10px 25px rgba(0,0,0,.4)}
+.nav[hidden]{display:none}
+.nav button{flex:1;background:none;border:0;color:var(--mute);font-size:10px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;cursor:pointer;border-radius:18px}
+.nav button span{font-size:17px;line-height:1}
+.nav button.on{color:var(--acc)}
+
+/* ---------- Toast ---------- */
+.toast{position:absolute;left:16px;right:16px;bottom:86px;padding:10px 12px;border-radius:12px;font-size:13px;text-align:center;
+  background:#111631;border:1px solid var(--line);opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:10}
+.toast.show{opacity:1;transform:none}
+.toast.err{color:var(--err);border-color:#7f1d1d}
+.toast.ok{color:var(--ok);border-color:#065f46}
+
+/* ---------- Common ---------- */
+h2{font-size:20px;margin:6px 0 4px}
+h3{font-size:13px;color:var(--mute);margin:18px 0 6px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.sub,.hint,.empty{color:var(--mute);font-size:12px;margin:2px 0}
+.empty{padding:14px 0;text-align:center}
+.topbar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.topbar h2{margin:0;flex:1}
+.back{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:20px;cursor:pointer;line-height:1}
+.btn{width:100%;padding:13px;margin:8px 0 0;border:0;border-radius:14px;font-size:15px;font-weight:600;cursor:pointer;
+  background:linear-gradient(135deg,var(--acc),#f97316);color:#1a1200}
+.btn.alt{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:#7f1d1d;color:#fff}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--text);border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer}
+.link{background:none;border:0;color:var(--acc);font-size:13px;margin-top:14px;cursor:pointer}
+input,select{width:100%;padding:13px;margin:6px 0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font-size:15px;outline:0}
+input:focus,select:focus{border-color:var(--acc2)}
+input::placeholder{color:#5f6896}
+label{font-size:12px;color:var(--mute)}
+
+/* ---------- Home ---------- */
+.hero{background:linear-gradient(135deg,#6d28d9,#312e81 70%);border-radius:22px;padding:16px;position:relative;box-shadow:0 12px 30px rgba(109,40,217,.35)}
+.hello{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.lbl{margin:16px 0 0;font-size:12px;opacity:.8}
+.bal{font-size:34px;font-weight:800;margin:2px 0 10px;letter-spacing:-.5px}
+.demo-tag{display:inline-block;font-size:10px;font-weight:700;background:#fef3c7;color:#92400e;padding:3px 8px;border-radius:999px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.grid button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;color:var(--text);
+  font-size:13px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;cursor:pointer;text-align:left}
+.grid button b{width:28px;height:28px;border-radius:9px;background:var(--card2);color:var(--acc);display:grid;place-items:center;font-size:14px}
+
+/* ---------- Lists ---------- */
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:10px;padding:11px 10px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.list li .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card2);font-size:14px;flex:none}
+.list li .tx{flex:1;min-width:0;font-size:14px}
+.list li .tx small{display:block;color:var(--mute);font-size:11px;margin-top:2px}
+.list li .am{font-weight:700;font-size:14px}
+.out{color:var(--err)}.in{color:var(--ok)}
+.list.plain li{cursor:default}
+.list.menu li{font-size:14px}
+.list.menu li .ar{color:var(--mute)}
+.list .del{background:#7f1d1d;color:#fff;border:0;border-radius:9px;padding:6px 10px;font-size:12px;cursor:pointer}
+
+/* ---------- Balance screen ---------- */
+.bigbal{text-align:center;padding:26px 10px;background:var(--card);border:1px solid var(--line);border-radius:22px;margin:8px 0}
+.bigbal .n{font-size:40px;font-weight:800;color:var(--acc)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:12px;color:var(--mute)}
+.stats b{display:block;font-size:18px;color:var(--text);margin-top:4px}
+
+/* ---------- Receipt / USSD ---------- */
+.receipt{background:#fff;color:#111827;border-radius:16px;padding:16px;font-size:13px;position:relative;margin:8px 0}
+.receipt .ok{color:#059669;font-weight:800;font-size:16px;text-align:center;margin-bottom:8px}
+.receipt .r{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #d1d5db}
+.receipt .r span:first-child{color:#6b7280}
+.receipt .note{font-size:10px;color:#9ca3af;text-align:center;margin-top:8px}
+.ussd{background:#02150f;color:#86efac;border:1px solid #14532d;border-radius:14px;padding:14px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;margin:8px 0}
+.dial{font-size:24px;text-align:center;letter-spacing:3px}
+
+/* ---------- PIN pad ---------- */
+.pinwrap{text-align:center;padding-top:6px;position:relative}
+.pinwrap .back{position:absolute;left:0;top:0}
+.pinwrap h2{margin-top:30px}
+.dots{display:flex;justify-content:center;gap:14px;margin:22px 0 18px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--mute);transition:.15s}
+.dots i.on{background:var(--acc);border-color:var(--acc);transform:scale(1.15)}
+.dots.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:260px;margin:0 auto}
+.pad button{aspect-ratio:1.5;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);font-size:22px;cursor:pointer}
+.pad button:active{background:var(--card2)}
